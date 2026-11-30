@@ -10,6 +10,10 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -23,10 +27,28 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare website-only Liquid Glass version
+        run: |
+          mkdir -p site
+          cp -R public/. site/
+          cp website-liquid.css site/website-liquid.css
+          python - <<'PY'
+          from pathlib import Path
+          page = Path("site/index.html")
+          html = page.read_text(encoding="utf-8")
+          marker = '<link rel="stylesheet" href="style.css">'
+          addition = marker + '\n  <link rel="stylesheet" href="website-liquid.css">'
+          if 'website-liquid.css' not in html:
+              if marker not in html:
+                  raise SystemExit("Could not find original stylesheet link")
+              html = html.replace(marker, addition, 1)
+          page.write_text(html, encoding="utf-8")
+          PY
+
       - name: Upload Website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: public
+          path: site
 
       - name: Deploy Website
         id: deployment
