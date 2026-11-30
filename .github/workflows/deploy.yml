@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p site
           cp -R public/. site/
-          cp website-liquid.css site/website-liquid.css
+          cp website-liquid.css site/website-liquid.css\n          cp website-shop.js site/website-shop.js
           python - <<'PY'
           from pathlib import Path
           page = Path("site/index.html")
@@ -52,6 +52,9 @@ jobs:
               if anchor not in html:
                   raise SystemExit("Could not find hero title insertion point")
               html = html.replace(anchor, motion + '\n' + anchor, 1)
+          script = '  <script src="website-shop.js"></script>\\n'
+          if 'website-shop.js' not in html:
+              html = html.replace('</body>', script + '</body>', 1)
           page.write_text(html, encoding="utf-8")
           PY
 
