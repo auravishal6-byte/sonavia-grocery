@@ -42,6 +42,16 @@ jobs:
               if marker not in html:
                   raise SystemExit("Could not find original stylesheet link")
               html = html.replace(marker, addition, 1)
+          motion = '''      <div class="grocery-motion" aria-label="Fresh groceries">
+                <span class="grocery-item">🥑</span><span class="grocery-item">🥕</span>
+                <span class="grocery-item">🥬</span><span class="grocery-item">🍅</span>
+                <span class="grocery-item">🍊</span>
+              </div>'''
+          anchor = '      <h1 class="hero-title">'
+          if 'class="grocery-motion"' not in html:
+              if anchor not in html:
+                  raise SystemExit("Could not find hero title insertion point")
+              html = html.replace(anchor, motion + '\n' + anchor, 1)
           page.write_text(html, encoding="utf-8")
           PY
 
