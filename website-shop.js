@@ -11,9 +11,11 @@
     id: 'pack-' + i, name: $('.pack-name', card)?.textContent.trim() || 'Grocery Pack',
     price: Number(($('.pack-price', card)?.textContent || '').replace(/[^0-9]/g,'')) || 0
   }));
-  document.body.insertAdjacentHTML('beforeend', `
+  const nav = document.querySelector('.nav-container');
+  nav.insertAdjacentHTML('beforeend', `
     <div class="shop-actions">
       <button class="shop-pill" id="sonaviaAccount">👤 <span id="sonaviaUserLabel">Sign in</span></button>
+      <button class="shop-pill" id="sonaviaOrders">📦 My Orders</button>
       <button class="shop-pill cart-pill" id="sonaviaCart">🛒 Cart <b id="sonaviaCartCount">0</b></button>
     </div>
     <div class="shop-overlay" id="sonaviaOverlay" aria-hidden="true">
@@ -79,6 +81,7 @@
     $('#shopLoginForm').onsubmit=e=>{e.preventDefault();const phone=new FormData(e.currentTarget).get('phone');toast('OTP service will be enabled in the next setup phase');};
   }
   $('#sonaviaCart').onclick=cartView;
+  $('#sonaviaOrders').onclick=()=>open('<span class="shop-kicker">ORDER HISTORY</span><h2 id="shopTitle">My Orders 📦</h2><div class="shop-empty"><div style="font-size:42px">🧾</div><b>No orders yet</b><p>Your placed orders will appear here after checkout and order management are connected.</p></div><p class="shop-note">This is an order-history preview. No real orders are being created yet.</p>');
   $('#sonaviaAccount').onclick=()=>profile?open(`<span class="shop-kicker">YOUR ACCOUNT</span><h2 id="shopTitle">My Account 👤</h2><p class="shop-muted">Mobile: +91 ${safe(profile.phone)}</p><button class="shop-primary" id="accountAddress">Manage saved address</button><button class="shop-secondary" id="accountLogout">Sign out on this device</button><p class="shop-note">Secure OTP login and order history will be connected later.</p>`):loginView();
   $('#shopClose').onclick=close;
   overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
