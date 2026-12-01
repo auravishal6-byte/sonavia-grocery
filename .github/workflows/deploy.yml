@@ -53,6 +53,23 @@ jobs:
               if anchor not in html:
                   raise SystemExit("Could not find hero title insertion point")
               html = html.replace(anchor, motion + '\n' + anchor, 1)
+          # Website-only brand and hero artwork (the source APK remains unchanged).
+          logo_svg = '''        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>'''
+          logo_img = '<img class="logo-icon sonavia-logo-image" src="assets/sonavia-grocery-logo.webp" alt="SONAVIA GROCERY">'
+          html = html.replace(logo_svg, logo_img)
+          footer_svg = '''        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>'''
+          html = html.replace(footer_svg, logo_img)
+          hero_art = '      <img class="sonavia-hero-art" src="assets/sonavia-grocery-banner.webp" alt="Fresh grocery basket with vegetables" loading="eager">\\n'
+          if 'sonavia-hero-art' not in html:
+              html = html.replace('      <div class="hero-badge">', hero_art + '      <div class="hero-badge">', 1)
           script = '  <script src="website-shop.js"></script>\n'
           if 'website-shop.js' not in html:
               html = html.replace('</body>', script + '</body>', 1)
