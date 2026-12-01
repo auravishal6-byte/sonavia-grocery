@@ -1,7 +1,6 @@
-// Add your Supabase Project URL and publishable/anon key here.
-// This file is safe for the browser ONLY with the publishable/anon key.
-// Never paste a service_role or secret key here.
+// Browser-safe Supabase configuration.
+// The publishable/anon key is intended for public clients; never use a secret/service_role key here.
 window.SONAVIA_SUPABASE = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://ludvxiopkmzeephvsqpi.supabase.co",
+  anonKey: "ADD_SUPABASE_PUBLISHABLE_KEY_HERE"
 };
