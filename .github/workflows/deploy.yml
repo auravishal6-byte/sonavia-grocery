@@ -1,6 +1,6 @@
 name: Deploy SONAVIA GROCERY Website
 
-on:
+"on":
   push:
     branches: [ main ]
   workflow_dispatch:
