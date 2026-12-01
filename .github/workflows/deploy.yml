@@ -34,6 +34,8 @@ jobs:
           cp website-liquid.css site/website-liquid.css
           cp website-shop.js site/website-shop.js
           cp admin.html site/admin.html
+          cp admin-backend.js site/admin-backend.js
+          cp supabase-config.js site/supabase-config.js
           python - <<'PY'
           from pathlib import Path
           page = Path("site/index.html")
