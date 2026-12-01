@@ -121,16 +121,17 @@ for each row execute procedure public.handle_new_user();
 
 -- Prevent users from promoting their own profile to admin.
 create or replace function public.prevent_self_role_change()
-returns trigger language plpgsql
+returns trigger
+language plpgsql
 set search_path = public
-as $
+as $$
 begin
   if old.role is distinct from new.role and not public.is_sonavia_admin() then
     raise exception 'Only an existing admin can change profile roles';
   end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists protect_sonavia_profile_role on public.profiles;
 create trigger protect_sonavia_profile_role
