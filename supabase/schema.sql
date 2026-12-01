@@ -119,6 +119,24 @@ create trigger on_auth_user_created
 after insert on auth.users
 for each row execute procedure public.handle_new_user();
 
+-- Prevent users from promoting their own profile to admin.
+create or replace function public.prevent_self_role_change()
+returns trigger language plpgsql
+set search_path = public
+as $
+begin
+  if old.role is distinct from new.role and not public.is_sonavia_admin() then
+    raise exception 'Only an existing admin can change profile roles';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists protect_sonavia_profile_role on public.profiles;
+create trigger protect_sonavia_profile_role
+before update on public.profiles
+for each row execute procedure public.prevent_self_role_change();
+
 alter table public.profiles enable row level security;
 alter table public.products enable row level security;
 alter table public.delivery_areas enable row level security;
