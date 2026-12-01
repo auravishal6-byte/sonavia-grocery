@@ -27,6 +27,9 @@
     <div class="shop-toast" id="sonaviaToast" role="status"></div>
   `);
   const overlay = $('#sonaviaOverlay'), panel = $('#shopPanelContent');
+  // Keep the modal at the document root so it is centered in the full viewport,
+  // not constrained by the navigation header's layout or stacking context.
+  document.body.appendChild(overlay);
   let toastTimer;
   function toast(msg) { const t=$('#sonaviaToast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
   function open(content) { panel.innerHTML=content; overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.classList.add('shop-lock'); }
